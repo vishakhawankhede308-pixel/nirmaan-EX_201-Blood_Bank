@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Panel - Blood Donation Gamified</title>
+<style>
+  body { font-family: Arial; padding: 20px; background: #f9f9f9; }
+  h2 { color: #d32f2f; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 20px; background: #fff; }
+  th, td { border: 1px solid #333; padding: 8px; text-align: left; }
+  th { background-color: #f4f4f4; }
+  #adminProfile, #hospitals, #leaderboard { margin-bottom: 30px; background: #fff; padding: 15px; border-radius: 8px; }
+  button { margin-right: 5px; padding: 5px 10px; border: none; background: #d32f2f; color: #fff; border-radius: 4px; cursor: pointer; }
+  button:hover { background: #b71c1c; }
+  .badge { font-size: 14px; font-weight: bold; color: #fff; padding: 2px 6px; border-radius: 4px; }
+  .bronze { background: #cd7f32; }
+  .silver { background: #c0c0c0; }
+  .gold { background: #ffd700; }
+  .hospital-card { margin-bottom: 10px; padding: 10px; border: 1px solid #ccc; border-radius: 6px; background: #fafafa; }
+</style>
+</head>
+<body>
+
+<!-- Admin Profile -->
+<div id="adminProfile">
+  <h2>Admin Profile</h2>
+  <p><strong>Username:</strong> admin</p>
+</div>
+
+<!-- Donors Table -->
+<h2>Donor List</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Blood</th>
+      <th>City</th>
+      <th>Phone</th>
+      <th>Points</th>
+      <th>Badge</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody id="donorList">
+    <!-- Donors will load here -->
+  </tbody>
+</table>
+
+<!-- Leaderboard -->
+<div id="leaderboard">
+  <h2>Leaderboard</h2>
+  <ol id="leaderboardList"></ol>
+</div>
+
+<!-- Connected Hospitals -->
+<div id="hospitals">
+  <h2>Connected Hospitals</h2>
+  <div id="hospitalList"></div>
+</div>
+
+<script>
+// Load Donors + Leaderboard + Badges
+async function loadDonors() {
+  const res = await fetch("/donors");
+  const donors = await res.json();
+
+  const table = document.getElementById("donorList");
+  table.innerHTML = "";
+
+  donors.forEach(d => {
+    let badge = '';
+    if(d.points >= 100) badge = '<span class="badge gold">Gold</span>';
+    else if(d.points >= 50) badge = '<span class="badge silver">Silver</span>';
+    else if(d.points >= 20) badge = '<span class="badge bronze">Bronze</span>';
+
+    table.innerHTML += `
+      <tr>
+        <td>${d.name}</td>
+        <td>${d.blood}</td>
+        <td>${d.city}</td>
+        <td>${d.phone}</td>
+        <td>${d.points || 0}</td>
+        <td>${badge}</td>
+        <td>
+          <button onclick="editDonor('${d._id}')">Edit</button>
+          <button onclick="addPoints('${d._id}', 10)">+10 Points</button>
+          <button onclick="deleteDonor('${d._id}')">Delete</button>
+        </td>
+      </tr>`;
+  });
+
+  // Leaderboard (top donors)
+  const sorted = donors.sort((a,b) => (b.points || 0) - (a.points || 0));
+  const leaderboard = document.getElementById("leaderboardList");
+  leaderboard.innerHTML = "";
+  sorted.forEach(d => {
+    leaderboard.innerHTML += `<li>${d.name} - ${d.points || 0} pts</li>`;
+  });
+}
+
+// Donor Actions
+async function deleteDonor(id) {
+  await fetch("/donor/" + id, { method: "DELETE" });
+  loadDonors();
+}
+
+async function editDonor(id) {
+  const name = prompt("Enter new name");
+  const city = prompt("Enter new city");
+  const points = parseInt(prompt("Enter points"));
+
+  await fetch("/donor/" + id, {
+    method: "PUT",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ name, city, points })
+  });
+
+  loadDonors();
+}
+
+// Add points quickly
+async function addPoints(id, pts) {
+  const res = await fetch("/donors");
+  const donors = await res.json();
+  const donor = donors.find(d => d._id === id);
+  const newPoints = (donor.points || 0) + pts;
+
+  await fetch("/donor/" + id, {
+    method: "PUT",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ points: newPoints })
+  });
+
+  loadDonors();
+}
+
+// Load Hospitals
+async function loadHospitals() {
+  // Example static hospitals, replace with MongoDB if needed
+  const hospitals = [
+    {name:"City Hospital", city:"Mumbai", phone:"1234567890"},
+    {name:"Green Cross", city:"Pune", phone:"9876543210"},
+    {name:"Life Care", city:"Nagpur", phone:"9871234560"}
+  ];
+
+  const list = document.getElementById("hospitalList");
+  list.innerHTML = "";
+  hospitals.forEach(h => {
+    list.innerHTML += `
+      <div class="hospital-card">
+        <strong>${h.name}</strong><br>
+        City: ${h.city}<br>
+        Phone: ${h.phone}
+      </div>`;
+  });
+}
+
+// Initial load
+loadDonors();
+loadHospitals();
+</script>
+</body>
+</html>

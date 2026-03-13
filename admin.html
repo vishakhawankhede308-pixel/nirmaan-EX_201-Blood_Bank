@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Panel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>Admin Panel</h1>
+
+<div id="adminProfile">
+<h2>Admin Profile</h2>
+<p>Username: <span id="adminName"></span></p>
+</div>
+
+<h2>Donor List</h2>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Blood</th>
+<th>City</th>
+<th>Phone</th>
+</tr>
+</thead>
+
+<tbody id="donorList"></tbody>
+
+</table>
+
+<script>
+
+const API="http://localhost:3000"
+
+/* SHOW ADMIN NAME */
+
+document.getElementById("adminName").innerText="admin"
+
+
+/* LOAD DONORS */
+
+async function loadDonors(){
+
+const res=await fetch(API+"/donors")
+
+const donors=await res.json()
+
+const table=document.getElementById("donorList")
+
+table.innerHTML=""
+
+donors.forEach(d=>{
+
+table.innerHTML+=`
+
+<tr>
+
+<td>${d.name}</td>
+<td>${d.blood}</td>
+<td>${d.city}</td>
+<td>${d.phone}</td>
+
+</tr>
+
+`
+
+})
+
+}
+
+loadDonors()
+
+</script>
+
+</body>
+</html>

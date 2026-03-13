@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+
+<title>Blood Availability Chart</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<h2 style="text-align:center">Blood Availability</h2>
+
+<canvas id="bloodChart" width="400"></canvas>
+
+<script>
+
+async function loadChart(){
+
+const res=await fetch("http://localhost:3000/donors")
+
+const donors=await res.json()
+
+let bloodCount={
+"A+":0,
+"A-":0,
+"B+":0,
+"B-":0,
+"O+":0,
+"O-":0,
+"AB+":0,
+"AB-":0
+}
+
+donors.forEach(d=>{
+bloodCount[d.blood]++
+})
+
+const ctx=document.getElementById("bloodChart")
+
+new Chart(ctx,{
+type:"bar",
+data:{
+labels:Object.keys(bloodCount),
+datasets:[{
+label:"Available Donors",
+data:Object.values(bloodCount)
+}]
+}
+})
+
+}
+
+loadChart()
+
+</script>
+
+</body>
+</html>

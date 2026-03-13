@@ -1,0 +1,48 @@
+<body style="background:url('https://images.unsplash.com/photo-1615461066841-6116e61058f4'); background-size:cover; font-family:Arial">
+
+<div style="
+width:350px;
+margin:80px auto;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.3);
+">
+
+<h2 style="text-align:center;color:#d32f2f;">Register Donor</h2>
+
+<form id="donorForm">
+
+<input type="text" id="name" placeholder="Name" required
+style="width:100%;padding:10px;margin:8px 0">
+
+<select id="blood" style="width:100%;padding:10px;margin:8px 0">
+<option>A+</option>
+<option>A-</option>
+<option>B+</option>
+<option>B-</option>
+<option>O+</option>
+<option>O-</option>
+<option>AB+</option>
+<option>AB-</option>
+</select>
+
+<input type="text" id="phone" placeholder="Phone"
+style="width:100%;padding:10px;margin:8px 0">
+
+<input type="text" id="city" placeholder="City"
+style="width:100%;padding:10px;margin:8px 0">
+
+<button type="submit"
+style="width:100%;padding:10px;background:#d32f2f;color:white;border:none;border-radius:5px;">
+Register
+</button>
+
+</form>
+
+</div>
+</body>
+
+<button onclick="donate('${d._id}')">
+Donate Blood
+</button>

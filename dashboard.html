@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f2f6fc;
+}
+
+header{
+background:#d32f2f;
+color:white;
+padding:15px;
+text-align:center;
+}
+
+.container{
+display:flex;
+gap:20px;
+padding:30px;
+}
+
+.card{
+flex:1;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+text-align:center;
+}
+
+.card h2{
+color:#d32f2f;
+font-size:30px;
+}
+
+.card p{
+font-size:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Blood Donation Admin Dashboard</h1>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2 id="donors">0</h2>
+<p>Total Donors</p>
+</div>
+
+<div class="card">
+<h2 id="requests">0</h2>
+<p>Total Requests</p>
+</div>
+
+</div>
+
+<script>
+
+async function loadStats(){
+
+const res = await fetch("/stats")
+
+const data = await res.json()
+
+document.getElementById("donors").innerText = data.donors
+document.getElementById("requests").innerText = data.requests
+
+}
+
+loadStats()
+
+</script>
+
+</body>
+</html>

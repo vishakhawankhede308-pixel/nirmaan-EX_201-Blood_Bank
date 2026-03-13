@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Blood Bank System</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#f4f6f9;
+}
+
+/* HEADER */
+
+header{
+background:#d32f2f;
+color:white;
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+header h1{
+margin:0;
+}
+
+nav a{
+color:white;
+margin:0 10px;
+text-decoration:none;
+font-weight:bold;
+}
+
+nav a:hover{
+text-decoration:underline;
+}
+
+/* HERO */
+
+.hero{
+text-align:center;
+padding:100px 20px;
+background:url("https://images.unsplash.com/photo-1584515933487-779824d29309");
+background-size:cover;
+color:white;
+}
+
+.hero h2{
+font-size:40px;
+}
+
+.hero p{
+font-size:18px;
+max-width:600px;
+margin:auto;
+}
+
+.btn{
+display:inline-block;
+margin-top:20px;
+padding:12px 25px;
+background:#ff5252;
+color:white;
+text-decoration:none;
+border-radius:5px;
+font-size:18px;
+}
+
+.btn:hover{
+background:#c62828;
+}
+
+/* CARDS */
+
+.cards{
+display:flex;
+justify-content:center;
+gap:30px;
+padding:40px;
+}
+
+.card{
+background:white;
+padding:25px;
+width:250px;
+border-radius:10px;
+box-shadow:0 4px 12px rgba(0,0,0,0.15);
+text-align:center;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card h3{
+color:#d32f2f;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Blood Bank</h1>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="donor.html">Donate</a>
+<a href="request.html">Request</a>
+<a href="search.html">Search</a>
+<a href="leaderboard.html">Leaderboard</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="admin.html">Admin</a>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<h2>Donate Blood, Save Lives ❤️</h2>
+
+<p>
+Join our blood donor community and help patients in emergency situations.
+Your one donation can save up to three lives.
+</p>
+
+<a class="btn" href="donor.html">Become a Donor</a>
+
+</section>
+
+<section class="cards">
+
+<div class="card">
+<h3>Register Donor</h3>
+<p>Join our network and help people by donating blood.</p>
+</div>
+
+<div class="card">
+<h3>Search Blood</h3>
+<p>Find available donors quickly in emergency cases.</p>
+</div>
+
+<div class="card">
+<h3>Leaderboard</h3>
+<p>See top heroes who saved lives by donating blood.</p>
+</div>
+
+</section>
+
+</body>
+</html>
+
+
+<!-- EMERGENCY SECTION -->
+
+<section style="text-align:center;padding:40px;background:#ffe5e5">
+
+<h2>Emergency Blood Needed?</h2>
+
+<p>If there is an emergency case, send alert to donors immediately.</p>
+
+<button onclick="sendAlert()" class="btn">
+Send Emergency Alert
+</button>
+
+</section>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
